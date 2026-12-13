@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I climi e gli ambienti del Pianeta — Quiz interattivo</title>
+    <meta name="description" content="Quiz interattivo sui climi e gli ambienti del Pianeta: risposta multipla, vero o falso e domande aperte.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="sfondo-decorativo" aria-hidden="true">
+        <span class="blob blob-1"></span>
+        <span class="blob blob-2"></span>
+        <span class="blob blob-3"></span>
+    </div>
+
+    <div class="app">
+        <!-- ==================== SCHERMATA HOME ==================== -->
+        <section id="screen-home" class="screen attiva">
+            <header class="home-header">
+                <div class="badge">
+                    <span class="badge-punto"></span>
+                    Materiale di studio interattivo
+                </div>
+                <h1 class="titolo-home">I climi e gli ambienti<br><span class="titolo-evidenza">del Pianeta</span></h1>
+                <p class="sottotitolo-home">
+                    Allenati con un quiz interattivo basato sui capitoli 4 e 5.
+                    Scegli una modalità e metti alla prova le tue conoscenze.
+                </p>
+            </header>
+
+            <div class="sezion-modes">
+                <h2 class="titolo-sezione">Scegli una modalità</h2>
+                <div class="griglia-modes">
+                    <button class="mode-card" data-mode="mq" type="button">
+                        <div class="mode-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 11l3 3L22 4"/>
+                                <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
+                            </svg>
+                        </div>
+                        <div class="mode-testo">
+                            <h3>Risposta multipla</h3>
+                            <p>Scegli l'opzione corretta tra quattro alternative.</p>
+                            <span class="mode-meta">20 domande</span>
+                        </div>
+                        <span class="mode-freccia">→</span>
+                    </button>
+
+                    <button class="mode-card" data-mode="vf" type="button">
+                        <div class="mode-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 6L9 17l-5-5"/>
+                            </svg>
+                        </div>
+                        <div class="mode-testo">
+                            <h3>Vero o falso</h3>
+                            <p>Capisci se ogni affermazione è vera o falsa.</p>
+                            <span class="mode-meta">20 domande</span>
+                        </div>
+                        <span class="mode-freccia">→</span>
+                    </button>
+
+                    <button class="mode-card" data-mode="aperta" type="button">
+                        <div class="mode-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 19.5A2.5 2.5 0 016.5 17H20"/>
+                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>
+                            </svg>
+                        </div>
+                        <div class="mode-testo">
+                            <h3>Domande aperte</h3>
+                            <p>Rispondi a voce o sul quaderno, poi controlla.</p>
+                            <span class="mode-meta">60 domande</span>
+                        </div>
+                        <span class="mode-freccia">→</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="sezion-riepilogo">
+                <h2 class="titolo-sezione">Concetti chiave</h2>
+                <p class="sottotitolo-sezione">Un rapido ripasso dei termini fondamentali prima di iniziare.</p>
+                <div class="griglia-concetti" id="griglia-concetti">
+                    <!-- Generato da script.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SCHERMATA QUIZ ==================== -->
+        <section id="screen-quiz" class="screen">
+            <div class="quiz-topbar">
+                <button class="btn-Indietro" id="btn-torna-home" type="button" aria-label="Torna alle modalità">
+                    ← Esci
+                </button>
+                <div class="quiz-info">
+                    <span id="quiz-modalita">Risposta multipla</span>
+                    <span class="quiz-pallino">•</span>
+                    <span id="quiz-contatore">1 / 20</span>
+                </div>
+                <div class="quiz-punteggio">
+                    <span class="punteggio-label">Punti</span>
+                    <span id="quiz-punti">0</span>
+                </div>
+            </div>
+
+            <div class="barra-progresso">
+                <div class="barra-progresso-riempi" id="barra-progresso"></div>
+            </div>
+
+            <div class="quiz-corpo">
+                <div class="domanda-testa">
+                    <span class="domanda-etichetta" id="domanda-etichetta">Domanda</span>
+                    <h2 class="domanda-testo" id="domanda-testo">...</h2>
+                </div>
+
+                <div class="risposta-area" id="risposta-area">
+                    <!-- Opzioni / Vero-Falso / Aperta generati da script.js -->
+                </div>
+
+                <div class="feedback" id="feedback" role="status" aria-live="polite">
+                    <!-- Messaggio di feedback generato da script.js -->
+                </div>
+
+                <div class="quiz-azioni">
+                    <button class="btn btn-primario" id="btn-azione" type="button" disabled>
+                        Rispondi
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SCHERMATA RISULTATI ==================== -->
+        <section id="screen-risultati" class="screen">
+            <div class="risultati-corpo">
+                <div class="risultati-illustrazione" id="risultati-illustrazione">
+                    <!-- Generato da script.js -->
+                </div>
+                <h2 class="risultati-titolo" id="risultati-titolo">...</h2>
+                <p class="risultati-sottotitolo" id="risultati-sottotitolo">...</p>
+
+                <div class="risultati-punteggio">
+                    <div class="punteggio-cerchio" id="punteggio-cerchio">
+                        <svg viewBox="0 0 120 120" class="cerchio-svg">
+                            <circle cx="60" cy="60" r="52" class="cerchio-sfondo"></circle>
+                            <circle cx="60" cy="60" r="52" class="cerchio-riempimento" id="cerchio-riempimento"></circle>
+                        </svg>
+                        <div class="punteggio-testo">
+                            <span class="punteggio-percentuale" id="punteggio-percentuale">0%</span>
+                            <span class="punteggio-frazione" id="punteggio-frazione">0/20</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="risultati-statistiche" id="risultati-statistiche">
+                    <!-- Generato da script.js -->
+                </div>
+
+                <div class="risultati-azioni">
+                    <button class="btn btn-primario" id="btn-rigioca" type="button">
+                        Riprova
+                    </button>
+                    <button class="btn btn-secondario" id="btn-torna-modalita" type="button">
+                        Cambia modalità
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 — I climi e gli ambienti del Pianeta &middot; Quiz interattivo</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
