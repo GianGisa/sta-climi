@@ -21,7 +21,7 @@ const DOMANDE_MQ = [
   ["La rugiada è un'idrometeora:", "Liquida e integralmente utile", "Solida e integralmente dannosa", "Solida e integralmente utile", "Liquida e integralmente dannosa"],
   ["Le nuvole appaiono bianche per:", "L'alta riflessione della luce sulle goccioline", "L'assorbimento della luce", "La presenza di inquinanti", "Il grande spessore della nube"],
   ["Quale nube porta pioggia o neve continua e moderata?", "Nembostrato", "Cumulonembo", "Strato", "Cirro"],
-  ["Il tuono nasce:", "Dal riscaldamento istantaneo dell'aria causato dal fulmine", "Dalla riflessione della luce nelle nubi", "Dalla condensazione del vapore", "Dalla caduta della grandine"],
+  /*["Il tuono nasce:", "Dal riscaldamento istantaneo dell'aria causato dal fulmine", "Dalla riflessione della luce nelle nubi", "Dalla condensazione del vapore", "Dalla caduta della grandine"],*/
   ["Il chicco di grandine cade quando:", "Diventa troppo pesante per le correnti ascendenti", "Tocca la base della nuvola", "La temperatura sale sopra 0 °C", "Scocca un fulmine"],
   ["Il numero di giorni piovosi in un anno si chiama:", "Frequenza", "Quantità", "Intensità", "Distribuzione"],
   ["Un clima con meno di 250 mm di pioggia all'anno è:", "Arido", "Semi-arido", "Sub-umido", "Umido"],
